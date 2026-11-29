@@ -147,19 +147,34 @@ export default defineNuxtModule<ModuleOptions>().with({
       path: resolve('./runtime/components'),
     })
 
+    const runtimeImportDirs = [
+      `${resolve('./runtime/composables')}/`,
+      `${resolve('./runtime/utils')}/`,
+      `${resolve('./runtime/shared/utils')}/`,
+    ]
+
     // Composables
     addImportsDir(resolve('./runtime/composables'))
-    addServerImportsDir(resolve('./runtime/server/composables'))
+    addServerImportsDir(resolve('./runtime/server/composables'), { prepend: true })
 
     // Utils - App
     addImportsDir(resolve('./runtime/utils'))
 
     // Utils - Server
-    addServerImportsDir(resolve('./runtime/server/utils'))
+    addServerImportsDir(resolve('./runtime/server/utils'), { prepend: true })
 
     // Utils - Shared
     addImportsDir(resolve('./runtime/shared/utils'))
-    addServerImportsDir(resolve('./runtime/shared/utils'))
+    addServerImportsDir(resolve('./runtime/shared/utils'), { prepend: true })
+
+    // Lower priority so higher-level Nuxtify modules, layers, and host app overrides always win
+    nuxt.hook('imports:extend', (imports) => {
+      for (const imp of imports) {
+        if (runtimeImportDirs.some(dir => imp.from.startsWith(dir))) {
+          imp.priority = -30
+        }
+      }
+    })
 
     // Middleware
     addRouteMiddleware({
