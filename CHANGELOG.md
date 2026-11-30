@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.10.2
+
+[compare changes](https://github.com/nuxtify-dev/core/compare/v0.10.1...v0.10.2)
+
+### 🩹 Fixes
+
+- **imports:** Lower module auto-import priority so overrides win ([2cb49c9](https://github.com/nuxtify-dev/core/commit/2cb49c9))
+- **deps** Update Nuxt Image minor and Vuetify patch.
+
 ## v0.10.1
 
 [compare changes](https://github.com/nuxtify-dev/core/compare/v0.10.0...v0.10.1)
