@@ -48,7 +48,7 @@
   "dependencies": {
     "@nuxt/image": "^2.2.1",
     "defu": "^6.1.7",
-    "vuetify": "^3.13.7",
+    "vuetify": "^3.13.8",
     "vuetify-nuxt-module": "^0.19.5"
   },
   "devDependencies": {
