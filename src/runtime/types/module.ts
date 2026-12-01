@@ -38,13 +38,13 @@ interface BrandOptions {
    */
   logo?: {
     /**
-     * The URL of the light logo. Recommended 5:1 aspect ratio (e.g. 400 x 80 px).
+     * The URL of the light logo.
      *
      * @default ""
      */
     lightUrl?: string
     /**
-     * The URL of the dark logo. Recommended 5:1 aspect ratio (e.g. 400 x 80 px).
+     * The URL of the dark logo.
      *
      * @default ""
      */

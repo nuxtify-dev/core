@@ -6,8 +6,8 @@ export default defineAppConfig({
       domain: 'nuxtify.dev',
       tagline: 'Catchy tagline for the @nuxtify/core module.',
       logo: {
-        lightUrl: '/img/nuxtify-logo-light.png', // Recommended 4:1 aspect ratio (e.g. 400 x 100 px)
-        darkUrl: '/img/nuxtify-logo-dark.png', // Recommended 4:1 aspect ratio (e.g. 400 x 100 px)
+        lightUrl: '/img/nuxtify-logo-light.png',
+        darkUrl: '/img/nuxtify-logo-dark.png',
         width: 400,
         height: 80,
         mobileWidth: 200,
