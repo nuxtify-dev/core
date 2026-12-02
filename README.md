@@ -1,201 +1,144 @@
-<div align=center>
-  <img src="./nuxtify-banner.png"/>
+<div align="center">
+  <img src="./nuxtify-banner.png" alt="Nuxtify Core" />
 </div>
 
 # Nuxtify Core
 
-<!--
-[![npm downloads][npm-downloads-src]][npm-downloads-href]
-[![Nuxtify Docs][nuxtify-src]][nuxtify-href] -->
+Core foundation module for the Nuxtify ecosystem—pre-configuring [Nuxt 4](https://nuxt.com/), [Vuetify 3](https://vuetifyjs.com/), and [Nuxt Image](https://image.nuxt.com/) with shared UI primitives, composables, and utilities.
 
 [![npm version][npm-version-src]][npm-version-href]
-[![License][license-src]][license-href]
+[![📖 Docs][docs-src]][docs-href]
 [![🏀 Playground][playground-src]][playground-href]
+[![License][license-src]][license-href]
 
 > [!NOTE]
 >
-> **Early Access Preview:**
-> This module is under active development. While it is already used to power a [handful of sites](https://nuxtify.dev/showcase) in production, expect things to change frequently. I will do my best to call out breaking changes in the [changelog](https://github.com/nuxtify-dev/core/blob/main/CHANGELOG.md).
+> **Public Preview:**
+> This module is under active development. While it is already used to power a [handful of sites](https://nuxtify.dev/showcase) in production, expect things to change frequently. Breaking changes are called out in the [changelog](https://github.com/nuxtify-dev/core/blob/main/CHANGELOG.md).
 
-### Table of Contents
+## 🧩 What's Bundled
 
-- ♾️ [Why Nuxtify?](#why-nuxtify)
-- 🧩 [Modules](#modules)
-- ✨ [Features](#features)
-- 🚀 [Quick Start](#quick-start)
-- 🔧 [Configuration](#configuration)
-- ✅ [Updates](#updates)
-- ❤️ [Contributing](#contributing)
-- 🏠 [Local Development](#local-development)
-- ⚖️ [License](#license)
+Installing `@nuxtify/core` automatically installs and pre-configures:
 
-## <a name="why-nuxtify">♾️ Why Nuxtify?</a>
+- **[Vuetify Nuxt Module](https://vuetify-nuxt-module.netlify.app/)** (`vuetify-nuxt-module`) — Vuetify 3 with Material Design Icons, a default color theme, and sensible global component defaults (`VBtn`, `VAlert`, `VFooter`, `VNumberInput`).
+- **[Nuxt Image](https://image.nuxt.com/)** (`@nuxt/image`) — Fast, responsive, optimized images across [40+ image providers](https://image.nuxt.com/get-started/providers).
 
-Nuxtify is a collection of [Nuxt modules](https://nuxt.com/docs/guide/concepts/modules) that help you stay organized, maintain focus, and _ship reliably fast_.
+## ✨ Features
 
-It's built on a loosely opinionated stack that eliminates decision fatigue and ensures consistency across projects. This extensible approach gives you incredible control over your site's structure and style.
+- **Core UI Primitives** — Auto-registered components ready to use or override: `AppLogo`, `AppAnnouncement`, `AppDialog`, `AppToast`, `AppError`, `AppLoading`, `AppCredits`, `AppPoweredBy`, and `NuxtifyImg` ([Components Reference](https://nuxtify.dev/docs/reference/components/app-and-layout)).
+- **Theming & Global Defaults** — Customize colors, typography, and component styles in one place with [Vuetify global defaults](https://vuetifyjs.com/en/features/global-configuration/) ([Theming & Vuetify Guide](https://nuxtify.dev/docs/guides/customization/theming-and-vuetify)).
+- **Composables & Utilities** — Auto-imported client, server, and shared helpers including `useNuxtifyConfig`, `useDialog`, `formRules`, and string, time, math, URL, and YouTube utilities ([Core Composables](https://nuxtify.dev/docs/reference/composables/core-composables) · [Utilities Reference](https://nuxtify.dev/docs/reference/schemas-and-utilities/utilities)).
+- **Clean Override Architecture** — Low-priority auto-imports and global setup middleware so downstream Nuxtify modules and your app's local files always win cleanly ([Overriding Defaults](https://nuxtify.dev/docs/guides/customization/overriding-defaults)).
+- **TypeScript & Vue 3 SFCs** — Full type safety for `appConfig.nuxtify`, module options, components, and composables.
+- _(Coming soon)_ Light and dark mode toggle.
 
-Once you add a Nuxtify module (like this one) to a new or existing Nuxt project, you can use any of the components, composables, and other features instantly – no imports necessary. And more importantly, you can override these defaults with your own version at any time.
+## ♾️ Why Nuxtify?
 
-**This unlocks a powerful way of working.**
+Nuxtify is a modular collection of [Nuxt modules](https://nuxt.com/docs/guide/concepts/modules) built around **progressive upgrading**: start with sensible defaults out of the box, override only the components, layouts, composables, or utilities you outgrow, and keep receiving updates for everything else.
 
-Use the defaults when they're helpful, and progressively upgrade when they're not.
+Read the [Introduction](https://nuxtify.dev/docs/getting-started/introduction) and [Overriding Defaults Guide](https://nuxtify.dev/docs/guides/customization/overriding-defaults) to learn more.
 
-This means you can:
+## 🗺️ Nuxtify Modules
 
-- Setup a new project using the default configuration in a matter of minutes.
-- Use the default footer component, but completely change the navigation component.
-- Change the colors of all the buttons with one line of code.
-- Override the default button component with a style of your choosing.
-- And much more...
+| Module | Purpose | Docs |
+| --- | --- | --- |
+| **[`@nuxtify/core`](https://github.com/nuxtify-dev/core)** _(this module)_ | Core foundation (Vuetify 3, Nuxt Image, base UI primitives, composables & utils) | [Core Options](https://nuxtify.dev/docs/reference/configuration/core-options) |
+| [`@nuxtify/pages`](https://github.com/nuxtify-dev/pages) | Single and multi-page website layouts, header/footer, navigation & forms | [Pages Options](https://nuxtify.dev/docs/reference/configuration/pages-options) |
+| [`@nuxtify/cms`](https://github.com/nuxtify-dev/cms) | File-based CMS with Nuxt Content v3, Nuxt SEO, Zod schemas, docs & page blocks | [CMS Options](https://nuxtify.dev/docs/reference/configuration/cms-options) |
+| [`@nuxtify/app`](https://github.com/nuxtify-dev/app) | Client-only SPA starter for SaaS & AI tools _(v0.x deprecated; rewrite in progress)_ | [Modules Overview](https://nuxtify.dev/docs/getting-started/modules) |
 
-In short, Nuxtify helps you build faster, iterate smarter, and maintain consistency – without sacrificing control or creativity.
+See [Modules & Architecture](https://nuxtify.dev/docs/getting-started/modules) for how the ecosystem fits together.
 
-## <a name="modules">🧩 Modules</a>
+## 🚀 Quick Start
 
-Nuxtify is split into two paths: marketing site modules and SaaS modules. Both paths are built on top of the Nuxtify Core module. You can read more about all the modules [here](https://nuxtify.dev/modules).
-
-- [Nuxtify Core](https://github.com/nuxtify-dev/core) (this module). Provides core, shared functionality for all other modules.
-- [Nuxtify Pages](https://github.com/nuxtify-dev/pages). Provides single and multi-page website building blocks.
-- [Nuxtify CMS](https://github.com/nuxtify-dev/cms). Provides a lightweight, file-based CMS for Nuxt applications. Extends Nuxtify Pages.
-- [Nuxtify App](https://github.com/nuxtify-dev/app). Provides a single page app (SPA) skeleton for building your next SaaS or AI tool.
-
-## <a name="features">✨ Features</a>
-
-Nuxtify Core builds on the features of [Vue](https://vuejs.org/guide/introduction), [Nuxt](https://nuxt.com/docs/getting-started/introduction), and [Vuetify](https://vuetifyjs.com/en/introduction/why-vuetify/).
-
-### 💡 Intuitive UI & UX
-
-- Easily override any component with [Vuetify global defaults](https://vuetifyjs.com/en/features/global-configuration/)
-- Icons powered by [Material Design Icons](https://pictogrammers.com/library/mdi/)
-- Fully responsive and adapts to all modern browsers and devices
-- (coming soon) Light and dark mode toggle
-
-### 💎 Premium DX
-
-- Zero-config with sensible defaults for common use cases
-- All components use the modern [Vue Composition API](https://vuejs.org/guide/extras/composition-api-faq) and [Single File Component (SFC) syntax](https://vuejs.org/guide/scaling-up/sfc.html)
-- [TypeScript](https://www.typescriptlang.org/) auto-complete and type safety for all components
-- [ESLint](https://eslint.org/) support out of the box using flat config (v9+)
-- Identify performance gaps and seamlessly manage your app with [Nuxt Devtools](https://devtools.nuxt.com/)
-- Clean, elegant code that's easy to understand and customize
-- Loosely opinionated, leveraging ecosystem standards so you're not locked into outdated dependencies and practices
-
-### 🤖 Security & Performance
-
-- Fully tree shakeable for small bundle sizes
-- Optimized caching and rendering strategies for each page with [hybrid rendering](https://nuxt.com/docs/guide/concepts/rendering#hybrid-rendering)
-- Fast, responsive, optimized images for [30+ image providers](https://image.nuxt.com/get-started/providers) powered by [Nuxt Image](https://image.nuxt.com/)
-- (coming soon) Load third-party scripts with better performance, privacy, security powered by [Nuxt Scripts](https://scripts.nuxt.com/)
-- (coming soon) Optimal security patterns and principles powered by [Nuxt Security](https://nuxt.com/modules/security)
-
-### 🌐 Host Anywhere
-
-- Deploy to any Node.js server, static host, or serverless edge CDN environment with [20+ hosting providers](https://nuxt.com/deploy) supported
-
-## <a name="quick-start">🚀 Quick Start</a>
-
-To use this module in your [new](https://nuxt.com/docs/getting-started/installation) or existing Nuxt project:
+To use this module in a [new](https://nuxt.com/docs/getting-started/installation) or existing Nuxt 4 project:
 
 ### 1. Install the module
-
-Install the module in your Nuxt application with one command:
 
 ```bash
 npx nuxt module add @nuxtify/core
 ```
 
-### 2. Update Nuxt config
-
-Add the `@nuxtify/core` module to `nuxt.config.ts` and configure it:
+### 2. Configure `nuxt.config.ts`
 
 ```ts
 // nuxt.config.ts
-
 export default defineNuxtConfig({
-  modules: ["@nuxtify/core"],
+  modules: ['@nuxtify/core'],
   nuxtifyCore: {
-    /* module specific options */
+    /* module options */
   },
-});
+})
 ```
 
-Read the [📖 documentation](https://nuxtify.dev/docs) for a complete guide on how to configure and use this module.
+### 3. Start building
 
-### 3. Start building!
+- Follow the [Installation](https://nuxtify.dev/docs/getting-started/installation) and [Configuration](https://nuxtify.dev/docs/getting-started/configuration) guides.
+- Try it in your browser with the [Playgrounds](https://nuxtify.dev/docs/getting-started/playgrounds).
+- Ship to any Node.js, static, or edge host with the [Deployment Guide](https://nuxtify.dev/docs/guides/production/deployment).
 
-Develop and [deploy](https://nuxt.com/docs/getting-started/deployment) your Nuxt app like any other.
+## 🔧 Configuration
 
-## <a name="configuration">🔧 Configuration</a>
+### Module options
 
-### Module configuration
+Configure build-time options under `nuxtifyCore` in `nuxt.config.ts` and runtime brand, navigation, announcement, and credit settings under `nuxtify` in `app.config.ts`.
 
-To see the full config, check out the [types](https://github.com/nuxtify-dev/core/blob/main/src/types/module.ts).
+- [Core Options Reference](https://nuxtify.dev/docs/reference/configuration/core-options)
+- [Module TypeScript Types](https://github.com/nuxtify-dev/core/blob/main/src/runtime/types/module.ts)
 
 ### Overriding the defaults
 
-Nuxtify comes pre-configured with sensible defaults. Both for how the module functions and for the corresponding Nuxt [directory](https://nuxt.com/docs/guide/directory-structure).
+If you need to override a [component](https://nuxt.com/docs/guide/directory-structure/components), [page](https://nuxt.com/docs/guide/directory-structure/pages), or [layout](https://nuxt.com/docs/guide/directory-structure/layouts), create a file with the same name in the corresponding directory of your project. To override a [composable](https://nuxt.com/docs/guide/directory-structure/composables) or [utility](https://nuxt.com/docs/guide/directory-structure/utils), create a function with the same name in your project.
 
-If you need to override a [component](https://nuxt.com/docs/guide/directory-structure/components), [page](https://nuxt.com/docs/guide/directory-structure/pages), or [layout](https://nuxt.com/docs/guide/directory-structure/layouts), create the a file with the same name in your project (in the appropriate directory).
+See the [Overriding Defaults Guide](https://nuxtify.dev/docs/guides/customization/overriding-defaults) for examples.
 
-If you need to override a [composable](https://nuxt.com/docs/guide/directory-structure/composables) or [utils](https://nuxt.com/docs/guide/directory-structure/utils) utility function, create a function with the same name in your project (in the appropriate directory).
+## ✅ Updates
 
-## <a name="updates">✅ Updates</a>
-
-[✨ Release Notes](/CHANGELOG.md)
-
-It's easy to stay up to date with the latest version of Nuxtify. Just update to the latest package using your favorite package manager.
-
-**Minor and patch versions**
+See [✨ Release Notes](/CHANGELOG.md) and the [Upgrading & Troubleshooting Guide](https://nuxtify.dev/docs/guides/production/upgrading-and-troubleshooting).
 
 ```bash
+# Minor and patch versions
 npm update @nuxtify/core --save
-```
 
-**Major versions**
-
-```bash
+# Major versions
 npm install @nuxtify/core@latest --save
 ```
 
-## <a name="contributing">❤️ Contributing</a>
+## ❤️ Contributing
 
-I invite you to contribute and help improve Nuxtify!
+Contributions are welcome!
 
-Here are a few ways you can get involved:
+- **Reporting Bugs:** [Open a new issue](https://github.com/nuxtify-dev/core/issues/new).
+- **Suggestions:** Have ideas to enhance Nuxtify? [Open a feature request](https://github.com/nuxtify-dev/core/issues/new).
+- **Local Development:** Submit a pull request using the commands below.
 
-- **Reporting Bugs:** If you come across any bugs or issues, please [open a new issue](https://github.com/nuxtify-dev/core/issues/new).
-- **Suggestions:** Have ideas to enhance Nuxtify? I'd love to hear them! You can [open a new issue](https://github.com/nuxtify-dev/core/issues/new) describing your feature request or suggestion.
-- **Local Development:** contribute directly to the framework with a pull request. Just follow the instructions below.
-
-## <a name="local-development">🏠 Local Development</a>
-
-### CLI commands
+## 🏠 Local Development
 
 ```bash
-  # Install dependencies
-  npm install
+# Install dependencies
+npm install
 
-  # Generate type stubs
-  npm run dev:prepare
+# Generate type stubs
+npm run dev:prepare
 
-  # Develop with the playground
-  npm run dev
+# Develop with the playground
+npm run dev
 
-  # Build the playground
-  npm run dev:build
+# Build the playground
+npm run dev:build
 
-  # Run ESLint
-  npm run lint
+# Run ESLint & type checks
+npm run lint
+npm run test:types
 
-  # Run Vitest
-  npm run test
-  npm run test:watch
+# Run Vitest
+npm run test
+npm run test:watch
 ```
 
-Learn about [authoring Nuxt modules](https://nuxt.com/docs/guide/going-further/modules).
+Learn more about [authoring Nuxt modules](https://nuxt.com/docs/guide/going-further/modules).
 
-## <a name="license">⚖️ License</a>
+## ⚖️ License
 
 [MIT](https://github.com/nuxtify-dev/core/blob/main/LICENSE)
 
@@ -203,11 +146,9 @@ Learn about [authoring Nuxt modules](https://nuxt.com/docs/guide/going-further/m
 
 [npm-version-src]: https://img.shields.io/npm/v/@nuxtify/core/latest.svg?style=flat&colorA=020420&colorB=00DC82&label=version
 [npm-version-href]: https://npmx.dev/package/@nuxtify/core
-[npm-downloads-src]: https://img.shields.io/npm/dm/@nuxtify/core.svg?style=flat&colorA=020420&colorB=00DC82
-[npm-downloads-href]: https://npm.chart.dev/@nuxtify/core
-[license-src]: https://img.shields.io/npm/l/@nuxtify/core.svg?style=flat&colorA=020420&colorB=00DC82
-[license-href]: https://npmx.dev/package/@nuxtify/core
-[nuxtify-src]: https://img.shields.io/badge/Nuxtify_Docs-00DC82
-[nuxtify-href]: https://nuxtify.dev/docs
+[docs-src]: https://img.shields.io/badge/%F0%9F%93%96_Docs-nuxtify.dev-00DC82?labelColor=020420
+[docs-href]: https://nuxtify.dev/docs
 [playground-src]: https://img.shields.io/badge/%F0%9F%8F%80_Playground-Demo-00DC82?labelColor=020420
 [playground-href]: https://stackblitz.com/github/nuxtify-dev/core?file=playground%2Fapp.vue
+[license-src]: https://img.shields.io/npm/l/@nuxtify/core.svg?style=flat&colorA=020420&colorB=00DC82
+[license-href]: https://npmx.dev/package/@nuxtify/core
