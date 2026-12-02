@@ -1,7 +1,18 @@
 {
   "name": "@nuxtify/core",
   "version": "0.10.2",
-  "description": "Nuxtify core module powered by Nuxt and Vuetify.",
+  "description": "Core foundation module for Nuxt & Vuetify—shared UI primitives, Nuxt Image, and utilities.",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nuxtify",
+    "vuetify",
+    "vue",
+    "nuxt-image",
+    "ui",
+    "components",
+    "typescript"
+  ],
   "homepage": "https://nuxtify.dev",
   "author": "Nuxtify.dev <hello@nuxtify.dev>",
   "funding": "https://github.com/sponsors/davidstackio",
