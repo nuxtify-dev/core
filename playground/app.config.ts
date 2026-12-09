@@ -114,7 +114,7 @@ export default defineAppConfig({
         domain: 'nuxtify.dev',
       },
       prependText: 'Made with love by',
-      appendText: ' Ship weirdly fast.',
+      appendText: ' Built for humans and AI agents.',
     },
   },
 })

@@ -34,9 +34,9 @@ Installing `@nuxtify/core` automatically installs and pre-configures:
 
 ## ♾️ Why Nuxtify?
 
-Nuxtify is a modular collection of [Nuxt modules](https://nuxt.com/docs/guide/concepts/modules) built around **progressive upgrading**: start with sensible defaults out of the box, override only the components, layouts, composables, or utilities you outgrow, and keep receiving updates for everything else.
+Generating code is cheap, maintaining it isn't. Nuxtify is a modular collection of [Nuxt modules](https://nuxt.com/docs/guide/concepts/modules) built around **progressive upgrading**: keep layout, theming, and infrastructure plumbing inside versioned packages updated via `npm update`, override only the components, layouts, composables, or utilities you outgrow, and give both developers and AI coding agents clean local conventions in Git.
 
-Read the [Introduction](https://nuxtify.dev/docs/getting-started/introduction) and [Overriding Defaults Guide](https://nuxtify.dev/docs/guides/customization/overriding-defaults) to learn more.
+Read [Why Nuxtify?](https://nuxtify.dev/why-nuxtify), the [Introduction](https://nuxtify.dev/docs/getting-started/introduction), and the [Overriding Defaults Guide](https://nuxtify.dev/docs/guides/customization/overriding-defaults) to learn more.
 
 ## 🗺️ Nuxtify Modules
 
@@ -45,7 +45,7 @@ Read the [Introduction](https://nuxtify.dev/docs/getting-started/introduction) a
 | **[`@nuxtify/core`](https://github.com/nuxtify-dev/core)** _(this module)_ | Core foundation (Vuetify 3, Nuxt Image, base UI primitives, composables & utils) | [Core Options](https://nuxtify.dev/docs/reference/configuration/core-options) |
 | [`@nuxtify/pages`](https://github.com/nuxtify-dev/pages) | Single and multi-page website layouts, header/footer, navigation & forms | [Pages Options](https://nuxtify.dev/docs/reference/configuration/pages-options) |
 | [`@nuxtify/cms`](https://github.com/nuxtify-dev/cms) | File-based CMS with Nuxt Content v3, Nuxt SEO, Zod schemas, docs & page blocks | [CMS Options](https://nuxtify.dev/docs/reference/configuration/cms-options) |
-| [`@nuxtify/app`](https://github.com/nuxtify-dev/app) | Client-only SPA starter for SaaS & AI tools _(v0.x deprecated; rewrite in progress)_ | [Modules Overview](https://nuxtify.dev/docs/getting-started/modules) |
+| [`@nuxtify/app`](https://github.com/nuxtify-dev/app) | Client-only SPA module for SaaS & AI tools _(v0.x deprecated; rewrite in progress)_ | [Modules Overview](https://nuxtify.dev/docs/getting-started/modules) |
 
 See [Modules & Architecture](https://nuxtify.dev/docs/getting-started/modules) for how the ecosystem fits together.
 
