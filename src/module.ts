@@ -185,6 +185,14 @@ export default defineNuxtModule<ModuleOptions>().with({
               VBtn: { color: 'inherit', variant: 'inherit' },
             },
           },
+          icons: {
+            defaultSet: 'mdi',
+            sets: [{
+              name: 'mdi',
+              cdn: 'https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css',
+            }],
+          },
+
         },
       },
     },
