@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.11.0
+
+[compare changes](https://github.com/nuxtify-dev/core/compare/v0.10.2...v0.11.0)
+
+### 🩹 Fixes
+
+- Use latest mdi icon set ([4d34c21](https://github.com/nuxtify-dev/core/commit/4d34c21))
+
+### 💅 Refactors
+
+- ⚠️  Types export ([297b24c](https://github.com/nuxtify-dev/core/commit/297b24c))
+- ⚠️ Creator.domain to creator.url ([257b648](https://github.com/nuxtify-dev/core/commit/257b648))
+
+### 📖 Documentation
+
+- Revamp README with core features, bundled modules, and docs links ([a544ba8](https://github.com/nuxtify-dev/core/commit/a544ba8))
+- Positioning overhaul ([85872b1](https://github.com/nuxtify-dev/core/commit/85872b1))
+
+### 🏡 Chore
+
+- Remove aspect ratio comment ([8aa9848](https://github.com/nuxtify-dev/core/commit/8aa9848))
+- **pkg:** Update description and add keywords ([ffec5b9](https://github.com/nuxtify-dev/core/commit/ffec5b9))
+- Normalize line endings to LF ([f643915](https://github.com/nuxtify-dev/core/commit/f643915))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Types export ([297b24c](https://github.com/nuxtify-dev/core/commit/297b24c))
+- ⚠️ Creator.domain to creator.url ([257b648](https://github.com/nuxtify-dev/core/commit/257b648))
+
 ## v0.10.2
 
 [compare changes](https://github.com/nuxtify-dev/core/compare/v0.10.1...v0.10.2)

@@ -1,6 +1,6 @@
 {
   "name": "@nuxtify/core",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "description": "Core foundation module for Nuxt & Vuetify—shared UI primitives, Nuxt Image, and utilities.",
   "keywords": [
     "nuxt",
