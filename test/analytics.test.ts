@@ -22,7 +22,7 @@ describe('useAnalytics', () => {
   })
 
   it('does not log when verboseLogs is false', () => {
-    vi.mocked(useNuxtifyConfig).mockReturnValue({ verboseLogs: false })
+    vi.mocked(useNuxtifyConfig).mockReturnValue({ verboseLogs: false } as ReturnType<typeof useNuxtifyConfig>)
 
     const analytics = useAnalytics()
     analytics.userSignUp()
@@ -34,7 +34,7 @@ describe('useAnalytics', () => {
   })
 
   it('logs when verboseLogs is true', () => {
-    vi.mocked(useNuxtifyConfig).mockReturnValue({ verboseLogs: true })
+    vi.mocked(useNuxtifyConfig).mockReturnValue({ verboseLogs: true } as ReturnType<typeof useNuxtifyConfig>)
 
     const analytics = useAnalytics()
 

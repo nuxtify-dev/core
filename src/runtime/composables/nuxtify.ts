@@ -1,8 +1,9 @@
+import type { AppConfig } from 'nuxt/schema'
+// TODO: Revisit importing `useHead` from `#imports` when updating to the latest version of Nuxt (previously broke builds).
 import { useHead } from '@unhead/vue'
-import type { ModuleOptions } from '../types/module'
 import { useAppConfig } from '#imports'
 
-export const useNuxtifyConfig = (): ModuleOptions => useAppConfig().nuxtify
+export const useNuxtifyConfig = (): AppConfig['nuxtify'] => useAppConfig().nuxtify
 
 export const useNuxtifySiteTitle = ({
   separator = '|',
@@ -12,6 +13,6 @@ export const useNuxtifySiteTitle = ({
   const nuxtifyConfig = useNuxtifyConfig()
 
   useHead({
-    titleTemplate: `%s ${separator} ${siteName || nuxtifyConfig.brand?.name}`,
+    titleTemplate: `%s ${separator} ${siteName || nuxtifyConfig.brand.name}`,
   })
 }

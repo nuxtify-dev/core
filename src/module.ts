@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import {
   addComponentsDir,
   addImportsDir,
@@ -7,20 +8,140 @@ import {
   defineNuxtModule,
   useLogger,
 } from '@nuxt/kit'
+import type { NuxtifyConfig } from '@nuxt/schema'
 import { defu } from 'defu'
 import { name, version } from '../package.json'
 
 // Types
-import type { ModuleOptions, NavigationItem } from './types/module'
+import type {
+  AnnouncementOptions,
+  BrandOptions,
+  CreditsOptions,
+  EmailOptions,
+  Link,
+  ModuleOptions,
+  NavigationItem,
+  NavigationOptions,
+  ResolvedBrandConfig,
+  ResolvedCreditsConfig,
+  RoutesOptions,
+  TitledLinks,
+} from './types/module'
 
-export type { Link, ModuleOptions, NavigationItem, TitledLinks } from './types/module'
+export type {
+  AnnouncementOptions,
+  BrandLogoOptions,
+  BrandOptions,
+  CreatorOptions,
+  CreditsOptions,
+  EmailOptions,
+  Link,
+  ModuleOptions,
+  NavigationItem,
+  NavigationOptions,
+  ResolvedBrandConfig,
+  ResolvedCreditsConfig,
+  RoutesOptions,
+  TitledLinks,
+} from './types/module'
+export type {
+  NuxtifyAnnouncementConfig,
+  NuxtifyAnnouncementOptions,
+  NuxtifyBrandConfig,
+  NuxtifyBrandOptions,
+  NuxtifyConfig,
+  NuxtifyConfigInput,
+  NuxtifyCreditsConfig,
+  NuxtifyCreditsOptions,
+  NuxtifyEmailConfig,
+  NuxtifyEmailOptions,
+  NuxtifyNavigationConfig,
+  NuxtifyNavigationOptions,
+  NuxtifyRoutesConfig,
+  NuxtifyRoutesOptions,
+} from '@nuxt/schema'
 
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 declare module '@nuxt/schema' {
-  interface AppConfigInput {
-    nuxtify?: ModuleOptions
+  /** Augmentable brand input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyBrandOptions extends BrandOptions {}
+
+  /** Augmentable routes input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyRoutesOptions extends RoutesOptions {}
+
+  /** Augmentable announcement input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyAnnouncementOptions extends AnnouncementOptions {}
+
+  /** Augmentable navigation input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyNavigationOptions extends NavigationOptions {}
+
+  /** Augmentable credits input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyCreditsOptions extends CreditsOptions {}
+
+  /** Augmentable email input shape (for `app.config.ts` / `defineAppConfig`). */
+  interface NuxtifyEmailOptions extends EmailOptions {}
+
+  /**
+   * Augmentable `appConfig.nuxtify` input shape.
+   *
+   * Downstream modules and layers should augment this interface via `declare module '@nuxt/schema'`.
+   */
+  interface NuxtifyConfigInput {
+    verboseLogs?: boolean
+    brand?: NuxtifyBrandOptions
+    routes?: NuxtifyRoutesOptions
+    announcement?: NuxtifyAnnouncementOptions
+    navigation?: NuxtifyNavigationOptions
+    credits?: NuxtifyCreditsOptions
+    email?: NuxtifyEmailOptions
   }
+
+  /** Augmentable resolved runtime brand shape. */
+  interface NuxtifyBrandConfig extends ResolvedBrandConfig {}
+
+  /** Augmentable resolved runtime routes shape. */
+  interface NuxtifyRoutesConfig extends Required<RoutesOptions> {}
+
+  /** Augmentable resolved runtime announcement shape. */
+  interface NuxtifyAnnouncementConfig extends Required<AnnouncementOptions> {}
+
+  /** Augmentable resolved runtime navigation shape. */
+  interface NuxtifyNavigationConfig extends Required<NavigationOptions> {}
+
+  /** Augmentable resolved runtime credits shape. */
+  interface NuxtifyCreditsConfig extends ResolvedCreditsConfig {}
+
+  /** Augmentable resolved runtime email shape. */
+  interface NuxtifyEmailConfig extends Required<EmailOptions> {}
+
+  /**
+   * Augmentable resolved runtime `appConfig.nuxtify` shape (guaranteed defaults are required).
+   *
+   * Downstream modules and layers should augment this interface via `declare module '@nuxt/schema'`.
+   */
+  interface NuxtifyConfig {
+    verboseLogs: boolean
+    brand: NuxtifyBrandConfig
+    routes: NuxtifyRoutesConfig
+    announcement: NuxtifyAnnouncementConfig
+    navigation: NuxtifyNavigationConfig
+    credits: NuxtifyCreditsConfig
+    email: NuxtifyEmailConfig
+  }
+
+  interface AppConfigInput {
+    nuxtify?: NuxtifyConfigInput
+  }
+
   interface AppConfig {
-    nuxtify: ModuleOptions
+    nuxtify: NuxtifyConfig
+  }
+}
+/* eslint-enable @typescript-eslint/no-empty-object-type */
+
+declare module 'nuxt/schema' {
+  interface AppConfig {
+    nuxtify: NuxtifyConfig
   }
 }
 
@@ -109,9 +230,9 @@ export default defineNuxtModule<ModuleOptions>().with({
     // Navigation
     navigation: {
       primary: [] as NavigationItem[],
-      secondary: [],
-      altPrimary: [],
-      altSecondary: [],
+      secondary: [] as Link[],
+      altPrimary: [] as TitledLinks[],
+      altSecondary: [] as Link[],
     },
 
     // Credits
@@ -130,7 +251,7 @@ export default defineNuxtModule<ModuleOptions>().with({
       general: '',
       support: '',
     },
-  },
+  } satisfies NuxtifyConfig,
   async setup(resolvedOptions, nuxt) {
     const { resolve } = createResolver(import.meta.url)
     const logger = useLogger('nuxtify-core')
@@ -140,6 +261,14 @@ export default defineNuxtModule<ModuleOptions>().with({
     // Expose module options to app config
     nuxt.options.appConfig.nuxtify = defu(nuxt.options.appConfig.nuxtify || {}, {
       ...resolvedOptions,
+    })
+
+    // Ensure Nitro server TypeScript project loads @nuxtify/core's AppConfig/NuxtifyConfig augmentations
+    const moduleTypesPath = existsSync(resolve('./types.d.mts'))
+      ? resolve('./types.d.mts')
+      : resolve('./module.ts')
+    nuxt.hook('nitro:prepare:types', ({ references }) => {
+      references.push({ path: moduleTypesPath })
     })
 
     // Components

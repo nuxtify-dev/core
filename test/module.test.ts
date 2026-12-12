@@ -17,6 +17,11 @@ interface MockNitroConfig {
   }
 }
 
+interface MockNitroTypesOptions {
+  references: Array<{ path?: string, types?: string }>
+  declarations: string[]
+}
+
 type ModuleRunner = (options: ModuleOptions, nuxt: Nuxt) => Promise<unknown>
 
 describe('core module auto-import precedence', () => {
@@ -38,6 +43,10 @@ describe('core module auto-import precedence', () => {
         dirs: ['/app/server/utils'],
       },
     }
+    const nitroTypes: MockNitroTypesOptions = {
+      references: [],
+      declarations: [],
+    }
 
     const nuxt = {
       version: '4.0.0',
@@ -51,6 +60,9 @@ describe('core module auto-import precedence', () => {
         }
         else if (name === 'nitro:config') {
           (cb as (config: MockNitroConfig) => void)(nitroConfig)
+        }
+        else if (name === 'nitro:prepare:types') {
+          (cb as (options: MockNitroTypesOptions) => void)(nitroTypes)
         }
       },
       callHook: async () => {},
@@ -66,5 +78,10 @@ describe('core module auto-import precedence', () => {
     const serverDirs = nitroConfig.imports?.dirs ?? []
     expect(serverDirs[serverDirs.length - 1]).toBe('/app/server/utils')
     expect(serverDirs.length).toBeGreaterThan(1)
+    expect(nitroTypes.references).toEqual([
+      expect.objectContaining({
+        path: expect.stringMatching(/(?:types\.d\.mts|module\.ts)$/),
+      }),
+    ])
   })
 })
