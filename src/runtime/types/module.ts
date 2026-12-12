@@ -126,8 +126,18 @@ export interface NavigationOptions {
 }
 
 export interface CreatorOptions {
+  /**
+   * The name of the creator.
+   *
+   * @default ""
+   */
   name?: string
-  domain?: string
+  /**
+   * The URL for the creator link (absolute, relative, or protocol URL).
+   *
+   * @default ""
+   */
+  url?: string
 }
 
 export interface CreditsOptions {

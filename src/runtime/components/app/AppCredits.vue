@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { useNuxtifyConfig } from '#imports'
+import { computed, isExternalUrl, useNuxtifyConfig } from '#imports'
 
 // App state
 const nuxtifyConfig = useNuxtifyConfig()
+
+// Component state
+const creatorUrl = computed(() => nuxtifyConfig.credits?.creator?.url?.trim() ?? '')
+const isExternalLink = computed(() =>
+  isExternalUrl(creatorUrl.value, nuxtifyConfig.brand?.domain ?? ''),
+)
 </script>
 
 <template>
@@ -17,13 +23,13 @@ const nuxtifyConfig = useNuxtifyConfig()
 
       <!-- Creator name -->
       <span v-if="nuxtifyConfig.credits.creator?.name">
-        <a
-          v-if="nuxtifyConfig.credits.creator.domain"
-          :href="`https://${nuxtifyConfig.credits.creator.domain}/?utm_source=${nuxtifyConfig.brand?.domain}&utm_medium=referral`"
-          target="_blank"
-          rel="noopener noreferrer"
+        <NuxtLink
+          v-if="creatorUrl"
+          :to="creatorUrl"
+          :target="isExternalLink ? '_blank' : undefined"
+          :rel="isExternalLink ? 'noopener noreferrer' : ''"
           class="font-weight-bold"
-        >{{ nuxtifyConfig.credits.creator.name }}</a><span v-else>{{ nuxtifyConfig.credits.creator.name }}</span>.
+        >{{ nuxtifyConfig.credits.creator.name }}</NuxtLink><span v-else>{{ nuxtifyConfig.credits.creator.name }}</span>.
       </span>
 
       <!-- Append text -->

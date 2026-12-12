@@ -247,7 +247,7 @@ export default defineNuxtModule<ModuleOptions>().with({
     credits: {
       creator: {
         name: '',
-        domain: '',
+        url: '',
       },
       prependText: '',
       appendText: '',

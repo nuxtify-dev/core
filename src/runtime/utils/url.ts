@@ -17,19 +17,32 @@ export const getUtmParams = (url: string) => {
 }
 
 export const isExternalUrl = (url: string, hostname: string) => {
+  const trimmed = url.trim()
+
   // Empty URL
-  if (!url) {
+  if (!trimmed) {
     return false
   }
 
-  // Relative URL
-  if (url.startsWith('/')) {
+  // Relative URL (path, query, or hash), excluding protocol-relative URLs (//example.com)
+  if ((trimmed.startsWith('/') && !trimmed.startsWith('//')) || trimmed.startsWith('#') || trimmed.startsWith('?')) {
     return false
   }
-  // Absolute url
-  else {
-    const linkHostname = new URL(url).hostname
-    return linkHostname !== hostname
+
+  try {
+    const parsed = trimmed.startsWith('//')
+      ? new URL(`https:${trimmed}`)
+      : new URL(trimmed)
+
+    // Only HTTP(S) URLs are treated as external web links
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return false
+    }
+
+    return parsed.hostname.toLowerCase() !== hostname.trim().toLowerCase()
+  }
+  catch {
+    return false
   }
 }
 

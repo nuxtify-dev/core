@@ -111,7 +111,7 @@ export default defineAppConfig({
     credits: {
       creator: {
         name: 'Nuxtify',
-        domain: 'nuxtify.dev',
+        url: 'https://nuxtify.dev',
       },
       prependText: 'Made with love by',
       appendText: ' Built for humans and AI agents.',

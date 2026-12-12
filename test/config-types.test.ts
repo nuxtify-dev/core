@@ -44,6 +44,7 @@ describe('nuxtify config types', () => {
     expectTypeOf<Config['announcement']['include']>().toEqualTypeOf<string[]>()
     expectTypeOf<Config['navigation']['secondary']>().toEqualTypeOf<Link[]>()
     expectTypeOf<Config['credits']['creator']['name']>().toEqualTypeOf<string>()
+    expectTypeOf<Config['credits']['creator']['url']>().toEqualTypeOf<string>()
     expectTypeOf<Config['email']['support']>().toEqualTypeOf<string>()
   })
 

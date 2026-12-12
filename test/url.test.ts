@@ -33,20 +33,37 @@ describe('url utils', () => {
   })
 
   describe('isExternalUrl', () => {
-    it('returns false for empty URL', () => {
+    it('returns false for empty or whitespace URL', () => {
       expect(isExternalUrl('', 'example.com')).toBe(false)
+      expect(isExternalUrl('   ', 'example.com')).toBe(false)
     })
 
-    it('returns false for relative URL', () => {
+    it('returns false for relative URLs, hashes, and queries', () => {
       expect(isExternalUrl('/path/to/page', 'example.com')).toBe(false)
+      expect(isExternalUrl('#section', 'example.com')).toBe(false)
+      expect(isExternalUrl('?tab=credits', 'example.com')).toBe(false)
     })
 
     it('returns false for absolute URL with matching hostname', () => {
       expect(isExternalUrl('https://example.com/path', 'example.com')).toBe(false)
+      expect(isExternalUrl('https://EXAMPLE.COM/path', 'Example.com')).toBe(false)
     })
 
-    it('returns true for absolute URL with non-matching hostname', () => {
+    it('returns true for absolute URL with non-matching hostname or empty hostname', () => {
       expect(isExternalUrl('https://other.com/path', 'example.com')).toBe(true)
+      expect(isExternalUrl('http://other.com/path', 'example.com')).toBe(true)
+      expect(isExternalUrl('https://other.com/path', '')).toBe(true)
+    })
+
+    it('handles protocol-relative URLs', () => {
+      expect(isExternalUrl('//other.com/path', 'example.com')).toBe(true)
+      expect(isExternalUrl('//example.com/path', 'example.com')).toBe(false)
+    })
+
+    it('returns false for non-HTTP(S) protocols and invalid URLs', () => {
+      expect(isExternalUrl('mailto:hello@other.com', 'example.com')).toBe(false)
+      expect(isExternalUrl('tel:+15551234567', 'example.com')).toBe(false)
+      expect(isExternalUrl('not-a-valid-url', 'example.com')).toBe(false)
     })
   })
 
