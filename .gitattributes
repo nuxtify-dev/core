@@ -1,0 +1,9 @@
+# Set the default behavior to handle all files as text and normalize to LF on check-in
+* text=auto eol=lf
+  
+# Ensure specific front-end file formats always use LF
+*.vue text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
